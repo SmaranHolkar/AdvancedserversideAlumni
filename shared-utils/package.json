@@ -1,0 +1,15 @@
+{
+  "name": "shared-utils",
+  "version": "1.0.0",
+  "main": "bearerTokens.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "dependencies": {
+    "jsonwebtoken": "^9.0.3"
+  }
+}

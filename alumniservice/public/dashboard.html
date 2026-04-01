@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<!-- 
+  Frontend dashboard UI for logged-in alumni.
+  Displays featured alumni and allows placing bids.
+-->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="/styles/main.css">
+    <script src = '/scripts/bidsscript.js' defer> </script>
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <div style="background-color: #333; padding: 10px 20px; display: flex; justify-content: space-between; align-items: center;">
+        <h3 style="color: white; margin: 0;">AlumniHub</h3>
+        <div>
+            <a href="/ui/dashboard" style="color: white; margin-right: 20px; text-decoration: none;">Home</a>
+            <a href="/ui/dashboard" style="color: white; margin-right: 20px; text-decoration: none;">My Bids</a>
+            <a href="/ui/profile" style="color: white; margin-right: 20px; text-decoration: none;">👤 My Profile</a>
+            <a href="/ui/" style="color: white; text-decoration: none;">Logout</a>
+        </div>
+    </div>
+
+    <div style="max-width: 700px; margin: 40px auto; padding: 0 20px;">
+
+        <!-- Welcome Banner -->
+        <h2>Welcome back, James 👋</h2>
+        <p>Place your bid for today's Alumni of the Day award.</p>
+
+        <hr>
+
+        <!-- Alumni of the Day Section -->
+        <div style="border: 1px solid #ccc; padding: 20px; margin-bottom: 30px; text-align: center;">
+            <h3>🏆 Alumni of the Day</h3>
+            <p>Today's featured alumni is <strong id="alumniName"></strong>, Class of <span id="alumniClass"></span>, now a leading <span id="alumniJob"></span>.</p>
+            <p><em id="alumniQuote"></em></p>
+            <p><strong>Current Highest Bid: <span id="highestBid"></span></strong></p>
+            <p><strong>Time Remaining: <span id="timeRemaining"></span></strong></p>
+        </div>
+
+        <!-- Place a Bid Section -->
+        <h3>Place Your Bid</h3>
+        <p style="font-size: 14px; color: #555; margin-top: -10px;">Features Used This Month: <strong id="featuresUsed">0</strong> / 3</p>
+        <div style="border: 1px solid #ccc; padding: 20px; margin-bottom: 30px;">
+            <form onsubmit="event.preventDefault(); document.getElementById('btnbid').click();">
+                <p>
+                    <label>Bid Amount (£) *<br>
+                    <input type="number" id="bidAmount" placeholder="Enter your bid amount" min="1" required style="width: 100%; padding: 8px; font-size: 16px;"></label>
+                </p>
+            </form>
+             <p style="text-align: center; display: flex; justify-content: center; gap: 10px;">
+                    <button id="btnbid" type="button" style="padding: 10px 30px; font-size: 16px;">Submit Bid</button>
+                    <button id="btncancelbid" type="button" style="padding: 10px 30px; font-size: 16px; background-color: #f44336; color: white; border: none; cursor: pointer;">Cancel Bid</button>
+                </p>
+        </div>
+
+        <!-- Bid Result Output Section -->
+        <h3>Bid Result</h3>
+        <div id="bidResult" style="border: 1px solid #ccc; padding: 20px; min-height: 80px; background-color: #f9f9f9;">
+            <p style="color: #999;">Your bid result will appear here after submission...</p>
+        </div>
+
+        <hr style="margin-top: 30px;">
+
+        <!-- Quick Links -->
+        <h3>Quick Links</h3>
+        <ul>
+            <li><a href="/ui/profile">👤 View My Profile</a></li>
+            <li><a href="/ui/profile">⚙️ Account Settings</a></li>
+            <li><a href="/ui/dashboard">📋 My Bid History</a></li>
+            <li><a href="#">🔔 Notifications</a></li>
+            <li><a href="#">❓ Help & Support</a></li>
+        </ul>
+
+    </div>
+
+    </body>
+    </html>

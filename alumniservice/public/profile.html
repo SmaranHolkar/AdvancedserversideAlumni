@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<!-- 
+  Frontend UI for the Alumni Profile Builder.
+  Provides an interactive interface to add, view, and delete Academic Degrees, Certifications, and Work Experience.
+-->
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile Builder</title>
+    <link rel="stylesheet" href="/styles/main.css">
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <div
+        style="background-color: #333; padding: 10px 20px; display: flex; justify-content: space-between; align-items: center;">
+        <h3 style="color: white; margin: 0;">AlumniHub</h3>
+        <div>
+            <a href="/ui/dashboard" style="color: white; margin-right: 20px; text-decoration: none;">Home</a>
+            <a href="/ui/dashboard" style="color: white; margin-right: 20px; text-decoration: none;">Dashboard</a>
+            <a href="/ui/profile" style="color: white; margin-right: 20px; text-decoration: none;">👤 My Profile</a>
+            <a href="/ui/" style="color: white; text-decoration: none;">Logout</a>
+        </div>
+    </div>
+
+    <div style="max-width: 700px; margin: 40px auto; padding: 0 20px;">
+
+        <h2>Build Your Profile</h2>
+        <p>Complete the sections below to build out your alumni profile.</p>
+        <div style="background-color: #e3f2fd; padding: 10px; border-radius: 5px; font-weight: bold; margin-bottom: 20px;">
+            Profile Completion Status: <span id="completionBadge" style="color: blue;">0%</span>
+        </div>
+
+        <!-- Tab Navigation -->
+        <div style="display: flex; gap: 10px; margin-bottom: 20px;">
+            <button onclick="showTab('education')" id="tab-education"
+                style="padding: 10px 20px; font-size: 14px; background-color: #333; color: white; border: none; cursor: pointer;">🎓
+                Education</button>
+            <button onclick="showTab('certifications')" id="tab-certifications"
+                style="padding: 10px 20px; font-size: 14px; cursor: pointer;">📜 Certifications</button>
+            <button onclick="showTab('work')" id="tab-work"
+                style="padding: 10px 20px; font-size: 14px; cursor: pointer;">💼 Work Experience</button>
+        </div>
+
+        <hr>
+
+        <!-- EDUCATION / DEGREE SECTION -->
+        <div id="education" class="tab-content">
+            <h3>🎓 Add Degree Qualification</h3>
+            <div style="border: 1px solid #ccc; padding: 20px; margin-bottom: 20px;">
+                <form onsubmit="addEntry(event, 'education')">
+                    <p>
+                        <label>Degree Type *<br>
+                            <select id="edu-degreeType" required style="width: 100%; padding: 6px;">
+                                <option value="">-- Select --</option>
+                                <option>Bachelor's Degree</option>
+                                <option>Master's Degree</option>
+                                <option>PhD / Doctorate</option>
+                                <option>Foundation Degree</option>
+                                <option>HND</option>
+                                <option>Other</option>
+                            </select></label>
+                    </p>
+                    <p>
+                        <label>Field of Study *<br>
+                            <input type="text" id="edu-field" placeholder="e.g. Computer Science" required
+                                style="width: 100%;"></label>
+                    </p>
+                    <p>
+                        <label>Institution Name *<br>
+                            <input type="text" id="edu-institution" placeholder="e.g. University of Westminster"
+                                required style="width: 100%;"></label>
+                    </p>
+                    <p>
+                        <label>Grade / Classification<br>
+                            <input type="text" id="edu-grade" placeholder="e.g. First Class Honours"
+                                style="width: 100%;"></label>
+                    </p>
+                    <p style="display: flex; gap: 20px;">
+                        <label style="flex:1;">Start Year *<br>
+                            <input type="number" id="edu-startYear" placeholder="e.g. 2018" min="1950" max="2100"
+                                required style="width: 100%;"></label>
+                        <label style="flex:1;">End Year *<br>
+                            <input type="number" id="edu-endYear" placeholder="e.g. 2021" min="1950" max="2100" required
+                                style="width: 100%;"></label>
+                    </p>
+                    <p style="text-align: center;">
+                        <button type="submit" style="padding: 10px 30px; font-size: 16px;">Add Qualification</button>
+                    </p>
+                </form>
+            </div>
+
+            <!-- Education Output -->
+            <h4>Added Qualifications</h4>
+            <div id="education-output"
+                style="border: 1px solid #ccc; padding: 15px; min-height: 60px; background: #f9f9f9;">
+                <p style="color: #999;">No qualifications added yet...</p>
+            </div>
+        </div>
+
+        <!-- CERTIFICATIONS SECTION -->
+        <div id="certifications" class="tab-content" style="display:none;">
+            <h3>📜 Add Certification or License</h3>
+            <div style="border: 1px solid #ccc; padding: 20px; margin-bottom: 20px;">
+                <form onsubmit="addEntry(event, 'certifications')">
+                    <p>
+                        <label>Certification / License Name *<br>
+                            <input type="text" id="cert-name" placeholder="e.g. AWS Certified Solutions Architect"
+                                required style="width: 100%;"></label>
+                    </p>
+                    <p>
+                        <label>Issuing Organisation *<br>
+                            <input type="text" id="cert-org" placeholder="e.g. Amazon Web Services" required
+                                style="width: 100%;"></label>
+                    </p>
+                    <p>
+                        <label>Credential ID (optional)<br>
+                            <input type="text" id="cert-id" placeholder="e.g. AWS-123456" style="width: 100%;"></label>
+                    </p>
+                    <p>
+                        <label>Credential URL (optional)<br>
+                            <input type="url" id="cert-url" placeholder="e.g. https://www.credential.net/..."
+                                style="width: 100%;"></label>
+                    </p>
+                    <p style="display: flex; gap: 20px;">
+                        <label style="flex:1;">Issue Date *<br>
+                            <input type="month" id="cert-issueDate" required style="width: 100%;"></label>
+                        <label style="flex:1;">Expiry Date (if applicable)<br>
+                            <input type="month" id="cert-expiryDate" style="width: 100%;"></label>
+                    </p>
+                    <p style="text-align: center;">
+                        <button type="submit" style="padding: 10px 30px; font-size: 16px;">Add Certification</button>
+                    </p>
+                </form>
+            </div>
+
+            <!-- Certifications Output -->
+            <h4>Added Certifications</h4>
+            <div id="certifications-output"
+                style="border: 1px solid #ccc; padding: 15px; min-height: 60px; background: #f9f9f9;">
+                <p style="color: #999;">No certifications added yet...</p>
+            </div>
+        </div>
+
+        <!-- WORK EXPERIENCE SECTION -->
+        <div id="work" class="tab-content" style="display:none;">
+            <h3>💼 Add Work Experience</h3>
+            <div style="border: 1px solid #ccc; padding: 20px; margin-bottom: 20px;">
+                <form onsubmit="addEntry(event, 'work')">
+                    <p>
+                        <label>Job Title *<br>
+                            <input type="text" id="work-title" placeholder="e.g. Software Engineer" required
+                                style="width: 100%;"></label>
+                    </p>
+                    <p>
+                        <label>Company Name *<br>
+                            <input type="text" id="work-company" placeholder="e.g. Google" required
+                                style="width: 100%;"></label>
+                    </p>
+                    <p>
+                        <label>Employment Type<br>
+                            <select id="work-type" style="width: 100%; padding: 6px;">
+                                <option value="">-- Select --</option>
+                                <option>Full-time</option>
+                                <option>Part-time</option>
+                                <option>Contract</option>
+                                <option>Internship</option>
+                                <option>Freelance</option>
+                            </select></label>
+                    </p>
+                    <p style="display: flex; gap: 20px;">
+                        <label style="flex:1;">Start Date *<br>
+                            <input type="month" id="work-startDate" required style="width: 100%;"></label>
+                        <label style="flex:1;">End Date<br>
+                            <input type="month" id="work-endDate" style="width: 100%;"><br>
+                            <input type="checkbox" id="work-current" onchange="toggleCurrent()"> <small>I currently work
+                                here</small></label>
+                    </p>
+                    <p>
+                        <label>Job Description *<br>
+                            <textarea id="work-description" rows="5"
+                                placeholder="Describe your responsibilities and achievements..." required
+                                style="width: 100%;"></textarea></label>
+                    </p>
+                    <p style="text-align: center;">
+                        <button type="submit" style="padding: 10px 30px; font-size: 16px;">Add Experience</button>
+                    </p>
+                </form>
+            </div>
+
+            <!-- Work Output -->
+            <h4>Added Work Experience</h4>
+            <div id="work-output" style="border: 1px solid #ccc; padding: 15px; min-height: 60px; background: #f9f9f9;">
+                <p style="color: #999;">No work experience added yet...</p>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+
+        function showTab(tab) {
+            document.querySelectorAll('.tab-content').forEach(el => el.style.display = 'none');
+            document.getElementById(tab).style.display = 'block';
+
+            document.querySelectorAll('button[id^="tab-"]').forEach(btn => {
+                btn.style.backgroundColor = '#eee';
+                btn.style.color = '#333';
+            });
+            document.getElementById('tab-' + tab).style.backgroundColor = '#333';
+            document.getElementById('tab-' + tab).style.color = 'white';
+        }
+
+        function toggleCurrent() {
+            const checkbox = document.getElementById('work-current');
+            const endDate = document.getElementById('work-endDate');
+            endDate.disabled = checkbox.checked;
+            if (checkbox.checked) endDate.value = '';
+        }
+
+        async function addEntry(event, type) {
+            event.preventDefault();
+            const output = document.getElementById(type + '-output');
+            let card = '';
+            let payload = null;
+            let endpoint = '';
+
+            if (type === 'education') {
+                const degreeType = document.getElementById('edu-degreeType').value;
+                const field = document.getElementById('edu-field').value;
+                const institution = document.getElementById('edu-institution').value;
+                const grade = document.getElementById('edu-grade').value;
+                const startYear = document.getElementById('edu-startYear').value;
+                const endYear = document.getElementById('edu-endYear').value;
+
+                endpoint = '/alumni/profile/degrees';
+                payload = {
+                    degreeName: degreeType + ' in ' + field,
+                    institutionUrl: institution,
+                    completionDate: endYear
+                };
+
+                card = `
+                    <div style="border: 1px solid #ddd; padding: 15px; margin-bottom: 10px; background: white;">
+                        <strong>${degreeType} in ${field}</strong><br>
+                        🏛️ ${institution}<br>
+                        📅 ${startYear} – ${endYear}<br>
+                        ${grade ? `🎓 ${grade}` : ''}
+                    </div>`;
+
+            } else if (type === 'certifications') {
+                const name = document.getElementById('cert-name').value;
+                const org = document.getElementById('cert-org').value;
+                const certId = document.getElementById('cert-id').value;
+                const certUrl = document.getElementById('cert-url').value;
+                const issueDate = document.getElementById('cert-issueDate').value;
+                const expiryDate = document.getElementById('cert-expiryDate').value;
+
+                endpoint = '/alumni/profile/certifications';
+                payload = {
+                    certName: name,
+                    certUrl: certUrl,
+                    completionDate: issueDate
+                };
+
+                card = `
+                    <div style="border: 1px solid #ddd; padding: 15px; margin-bottom: 10px; background: white;">
+                        <strong>${name}</strong><br>
+                        🏢 ${org}<br>
+                        📅 Issued: ${issueDate} ${expiryDate ? '| Expires: ' + expiryDate : '| No Expiry'}<br>
+                        ${certId ? `🔑 ID: ${certId}<br>` : ''}
+                        ${certUrl ? `🔗 <a href="${certUrl}" target="_blank">View Credential</a>` : ''}
+                    </div>`;
+
+            } else if (type === 'work') {
+                const title = document.getElementById('work-title').value;
+                const company = document.getElementById('work-company').value;
+                const empType = document.getElementById('work-type').value;
+                const startDate = document.getElementById('work-startDate').value;
+                const endDate = document.getElementById('work-endDate').value;
+                const current = document.getElementById('work-current').checked;
+                const description = document.getElementById('work-description').value;
+
+                endpoint = '/alumni/profile/employment';
+                payload = {
+                    companyName: company,
+                    role: title,
+                    startDate: startDate,
+                    endDate: current ? 'Present' : endDate
+                };
+
+                card = `
+                    <div style="border: 1px solid #ddd; padding: 15px; margin-bottom: 10px; background: white;">
+                        <strong>${title}</strong> ${empType ? '· ' + empType : ''}<br>
+                        🏢 ${company}<br>
+                        📅 ${startDate} – ${current ? 'Present' : endDate}<br>
+                        <p style="margin-top: 8px;">${description}</p>
+                    </div>`;
+            }
+
+            if (payload && endpoint) {
+                try {
+                    const response = await fetch(endpoint, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+                    const result = await response.json();
+                    if (!result.success) {
+                        alert("Failed to save: " + result.message);
+                        return;
+                    }
+                    const newId = result.data ? result.data.id : null;
+                    if (newId) {
+                        const tbl = endpoint.split('/').pop();
+                        const btnHtml = `<button onclick="deleteEntry('${tbl}', ${newId}, this)" style="background: none; border: none; font-size: 12px; color: red; cursor: pointer; float: right;">❌ Delete</button>`;
+                        card = card.replace('<strong>', btnHtml + '<strong>');
+                    }
+                    loadCompletion(); // update score
+                } catch (e) {
+                    console.error("Error saving data:", e);
+                    alert("Network error while saving.");
+                    return;
+                }
+            }
+
+            if (output.querySelector('p')) output.innerHTML = '';
+            output.innerHTML += card;
+            event.target.reset();
+        }
+
+        async function deleteEntry(type, id, btn) {
+            if (!confirm("Are you sure you want to delete this entry?")) return;
+            const res = await fetch(`/alumni/profile/${type}/${id}`, { method: 'DELETE' });
+            const result = await res.json();
+            if (result.success) {
+                btn.closest('div').remove();
+                loadCompletion();
+            } else {
+                alert("Failed to delete.");
+            }
+        }
+
+        async function loadCompletion() {
+            const res = await fetch('/alumni/profile/completion');
+            if (res.ok) {
+                const data = await res.json();
+                if (data.success && data.data) {
+                    document.getElementById('completionBadge').textContent = data.data.score + "%";
+                }
+            }
+        }
+
+        // Set default tab on page load
+        showTab('education');
+        window.onload = loadCompletion;
+    </script>
+</body>
+
+</html>

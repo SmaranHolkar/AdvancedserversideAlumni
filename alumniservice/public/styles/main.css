@@ -1,0 +1,72 @@
+/* Basic Coursework Styling */
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f9f9f9;
+    color: #333;
+    margin: 0;
+    padding: 0;
+}
+
+/* Modest Container */
+div[style*="max-width: 400px"], div[style*="max-width: 700px"], div[style*="max-width: 800px"] {
+    background-color: #ffffff !important;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    padding: 25px !important;
+    margin-top: 40px !important;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+/* Simple Inputs */
+input, select, textarea {
+    padding: 8px;
+    border: 1px solid #ccc !important;
+    border-radius: 3px !important;
+    box-sizing: border-box;
+    background-color: #fff !important;
+    color: #333 !important;
+    margin-top: 4px;
+}
+
+input:focus, select:focus, textarea:focus {
+    outline: none !important;
+    border-color: #007bff !important;
+}
+
+/* Simple Buttons */
+button {
+    background-color: #007bff !important;
+    color: white !important;
+    border: none !important;
+    padding: 10px 20px !important;
+    border-radius: 3px !important;
+    cursor: pointer;
+    font-weight: normal !important;
+    box-shadow: none !important;
+    text-transform: none !important;
+}
+
+button:hover {
+    background-color: #0056b3 !important;
+    transform: none !important;
+}
+
+a {
+    color: #007bff !important;
+    text-decoration: none !important;
+}
+
+a:hover {
+    text-decoration: underline !important;
+}
+
+/* Original Navbar Color */
+div[style*="background-color: #333"] {
+    background-color: #333 !important;
+    border-bottom: none !important;
+}
+
+/* Profile Tabs */
+.tab-content {
+    background: transparent !important;
+}

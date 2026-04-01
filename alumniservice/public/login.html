@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<!-- 
+  Frontend login page for alumni authentication.
+-->
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <link rel="stylesheet" href="/styles/main.css">
+    <script src='/scripts/logincs.js' defer></script>
+</head>
+
+<body>
+    <div style="max-width: 400px; margin: 50px auto; text-align: left;">
+        <h2 style="text-align: center;">Login</h2>
+
+        <form>
+            <p>
+                <label>Email Address *<br>
+                    <input type="email" id="email" name="email" required style="width: 100%;"></label>
+            </p>
+
+            <p>
+                <label>Password *<br>
+                    <input type="password" id="password" name="password" required style="width: 90%;">
+                    <span onclick="toggleVisibility('password')" style="cursor:pointer;">👁</span></label>
+            </p>
+
+            <p>
+                <a href="#">Forgot your password?</a>
+            </p>
+
+            <p style="text-align: center;">
+
+            </p>
+
+            <p style="text-align: center;">
+                Don't have an account? <a href="/ui/register">Register here</a>
+            </p>
+        </form>
+        <button id="btnLogin" style="padding: 10px 30px; font-size: 16px;">Login</button>
+    </div>
+
+    <script>
+        function toggleVisibility(fieldId) {
+            const field = document.getElementById(fieldId);
+            field.type = field.type === 'password' ? 'text' : 'password';
+        }
+    </script>
+</body>
+
+</html>
