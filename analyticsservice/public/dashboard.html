@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<!--
+  Frontend dashboard UI for Analytics Users.
+  Displays University Analytics & Intelligence Charts.
+-->
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analytics Dashboard</title>
+    <link rel="stylesheet" href="/styles/main.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="/scripts/analyticsscript.js" defer></script>
+</head>
+
+<body>
+
+    <div class="navbar">
+        <h3>AnalyticsHub</h3>
+        <div>
+            <a href="/ui/dashboard">Home</a>
+            <a href="/ui/alumni">View Alumni</a>
+            <a href="#" id="btnExportCSVNav">Export CSV</a>
+            <a href="/analytics/logout">Logout</a>
+        </div>
+    </div>
+
+    <div class="page-container">
+
+        <h2>University Analytics &amp; Intelligence Dashboard</h2>
+        <p>Insights filtered by programme and graduation date. All charts sourced from live alumni data.</p>
+
+        <hr>
+
+        <div class="filter-bar">
+            <div>
+                <label for="filterProgramme"><strong>Programme</strong></label>
+                <input type="text" id="filterProgramme" placeholder="e.g. Software Engineering" style="width: 220px;">
+            </div>
+            <div>
+                <label for="filterGradYear"><strong>Graduation Year</strong></label>
+                <input type="number" id="filterGradYear" placeholder="e.g. 2024" min="2000" max="2030"
+                    style="width: 140px;">
+            </div>
+            <div>
+                <button id="btnApplyFilter">Apply Filter</button>
+                <button id="btnClearFilter">Clear</button>
+            </div>
+        </div>
+
+        <p id="loading" class="loading-msg">Loading analytics data...</p>
+
+        <div id="dashboard-content" class="chart-grid" style="display: none;">
+
+            <div class="chart-card">
+                <h3>📊 Curriculum Skills Gap</h3>
+                <canvas id="skillsGapChart"></canvas>
+                <button class="btn-download" onclick="downloadChart('skillsGapChart')">💾</button>
+            </div>
+
+            <div class="chart-card">
+                <h3>🏭 Employment by Industry Sector</h3>
+                <canvas id="industrySectorChart"></canvas>
+                <button class="btn-download" onclick="downloadChart('industrySectorChart')">💾</button>
+            </div>
+
+            <div class="chart-card">
+                <h3>💼 Most Common Job Titles</h3>
+                <canvas id="jobTitlesChart"></canvas>
+                <button class="btn-download" onclick="downloadChart('jobTitlesChart')">💾</button>
+            </div>
+
+            <div class="chart-card">
+                <h3>🏢 Top Employers</h3>
+                <canvas id="topEmployersChart"></canvas>
+                <button class="btn-download" onclick="downloadChart('topEmployersChart')">💾</button>
+            </div>
+
+            <div class="chart-card chart-card--wide">
+                <h3>🌍 Geographic Distribution (by Institution)</h3>
+                <canvas id="geoChart"></canvas>
+                <button class="btn-download" onclick="downloadChart('geoChart')">💾</button>
+            </div>
+
+            <div class="chart-card chart-card--wide">
+                <h3>📈 Certification Acquisition Over Time</h3>
+                <canvas id="certTrendChart"></canvas>
+                <button class="btn-download" onclick="downloadChart('certTrendChart')">💾</button>
+            </div>
+
+            <div class="chart-card">
+                <h3>🕸️ Post-Graduation Skills Radar</h3>
+                <canvas id="skillsRadarChart"></canvas>
+                <button class="btn-download" onclick="downloadChart('skillsRadarChart')">💾</button>
+            </div>
+
+            <div class="chart-card">
+                <h3>🌐 Professional Development Breakdown</h3>
+                <canvas id="devBreakdownChart"></canvas>
+                <button class="btn-download" onclick="downloadChart('devBreakdownChart')">💾</button>
+            </div>
+
+        </div>
+
+        <hr>
+
+        <div class="quick-links">
+            <h3>Quick Links</h3>
+            <ul>
+                <li><a href="#" id="btnExportCSV">⬇️ Export Data as CSV</a></li>
+                <li><a href="/ui/alumni">👥 View Alumni</a></li>
+            </ul>
+        </div>
+
+    </div>
+
+</body>
+
+</html>

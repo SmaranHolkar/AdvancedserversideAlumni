@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<!-- 
+  Frontend registration page for new alumni.
+-->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration</title>
+    <link rel="stylesheet" href="/styles/main.css">
+    <script src="/scripts/registercs.js" defer></script>
+</head>
+<body>
+    <div style="max-width: 400px; margin: 50px auto; text-align: left;">
+        <h2 style="text-align: center;">Create an Account</h2>
+
+        <form>
+            <p>
+                <label>First Name *<br>
+                <input type="text" name="firstname" required style="width: 100%;"></label>
+            </p>
+
+            <p>
+                <label>Surname *<br>
+                <input type="text" name="surname" required style="width: 100%;"></label>
+            </p>
+
+            <p>
+                <label>Email Address *<br>
+                <input type="email" name="email" required style="width: 100%;"></label>
+            </p>
+
+            <p>
+                <label>Password *<br>
+                <input type="password" id="password" name="password" required style="width: 90%;">
+                <span onclick="toggleVisibility('password')" style="cursor:pointer;">👁</span></label>
+            </p>
+
+            <p>
+                <label>Confirm Password *<br>
+                <input type="password" id="confirmPassword" name="confirmPassword" required style="width: 90%;">
+                <span onclick="toggleVisibility('confirmPassword')" style="cursor:pointer;">👁</span></label>
+            </p>
+
+            <p>
+                <label>LinkedIn Profile (optional)<br>
+                <small>linkedin.com/in/</small><br>
+                <input type="text" name="linkedin" placeholder="e.g. james-okonkwo-92b4a1" style="width: 100%;"></label>
+            </p>
+
+            <p style="text-align: center;">
+                <button type="submit" style="padding: 10px 30px; font-size: 16px;">Create Account</button>
+            </p>
+        </form>
+        <p style="text-align: center; margin-top: 20px;">
+            Already have an account? <a href="/ui/">Login here</a>
+        </p>
+    </div>
+
+    <script>
+        function toggleVisibility(fieldId) {
+            const field = document.getElementById(fieldId);
+            field.type = field.type === 'password' ? 'text' : 'password';
+        }
+    </script>
+</body>
+</html>

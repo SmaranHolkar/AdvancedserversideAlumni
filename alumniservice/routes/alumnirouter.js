@@ -117,4 +117,12 @@ router.get('/profile/completion', jwtauthmiddleware, async (req,res)=>{
     res.json(result)
 })
 
+// Analytics Export Route - Protected by API Key
+const apiKeyAuthMiddleware = require('../middleware/apiKeyAuthMiddleware')
+router.get('/analytics-export', apiKeyAuthMiddleware, async (req, res) => {
+    this.service = new alumniservice()
+    const result = await this.service.exportAnalyticsData()
+    res.json(result)
+})
+
 module.exports = router

@@ -1,6 +1,10 @@
 // Service layer containing business logic for API key management.
 const apikeydao = require('../daos/apikeydao')
+// Import response utility for standardized API responses
 
+
+// Service class for handling API key-related business logic.
+// Acts as an intermediary between routes/controllers and the data access layer.
 class apikeyservice{
     constructor(){
         this.dao = new apikeydao()

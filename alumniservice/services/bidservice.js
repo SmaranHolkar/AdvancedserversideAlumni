@@ -75,10 +75,7 @@ class bidservice{
             history: historyRes.success ? historyRes.data : []
         });
     }
-    /**
-     * Placeholder for retrieving a bid by ID (not implemented).
 
-     */
     async retrieveByID(id){
         // Not implemented
     }

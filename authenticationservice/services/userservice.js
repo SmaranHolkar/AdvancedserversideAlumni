@@ -6,6 +6,7 @@ const bcryptutility = require('../utils/bcryptutility')
 const hash = require('../../shared-utils/hashServiceID')
 
 
+
 class userservice{
     
     constructor(){
@@ -67,6 +68,49 @@ class userservice{
         return createResponse(true, user, serviceID, null)
 
     }
+    async requestPasswordReset(req) {
+        const serviceID = await hash(process.env.AUTH_SERVICE_ID)
+        const email = req.body.email
+        if (!email) return createResponse(false, null, serviceID, "Email is required");
+
+        const userResult = await this.ud.retrieveByEmail(email);
+        if (!userResult.success) return createResponse(false, null, serviceID, "No user found with that email");
+
+        const bearerTokens = require('../../shared-utils/bearerTokens')
+        const token = await bearerTokens.generateResetToken(email);
+        const dbResult = await this.ud.savePasswordResetToken(email, token);
+        if(!dbResult.success) return createResponse(false, null, serviceID, dbResult.message);
+        
+        // In a real application, you would send an email here with the token link.
+        console.log(`[Email Mock] Password reset link for ${email}: /reset?token=${token}`);
+        
+        return createResponse(true, { message: "Password reset token generated and email 'sent'" }, serviceID);
+    }
+
+    async resetPassword(req) {
+        const serviceID = await hash(process.env.AUTH_SERVICE_ID)
+        const { token, newPassword } = req.body;
+        
+        if (!token || !newPassword) return createResponse(false, null, serviceID, "Token and new password are required");
+        if (newPassword.length < 8) return createResponse(false, null, serviceID, "Password must be at least 8 characters");
+
+        const bearerTokens = require('../../shared-utils/bearerTokens')
+        const verifiedToken = bearerTokens.verifyResetToken(token)
+        if (!verifiedToken) return createResponse(false, null, serviceID, "Invalid or expired JWT token");
+
+        const tokenResult = await this.ud.getPasswordResetToken(token);
+        if (!tokenResult.success) return createResponse(false, null, serviceID, tokenResult.message);
+
+        const email = tokenResult.data.email;
+        const hashedPw = await bcryptutility.encrypt(newPassword);
+
+        const updateResult = await this.ud.updatePassword(email, hashedPw);
+        if (!updateResult.success) return createResponse(false, null, serviceID, updateResult.message);
+
+        // Optionally delete the token from the DB here or let it expire
+        return createResponse(true, { message: "Password updated successfully" }, serviceID);
+    }
+
     async retrieveAll(req){
     }
     

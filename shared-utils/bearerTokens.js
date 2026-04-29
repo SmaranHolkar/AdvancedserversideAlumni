@@ -46,10 +46,32 @@ const verifyRefreshToken = (token) =>{
     }
 }
 
+const generateResetToken = async(email) =>{
+    const payload = {
+        email: email
+    }
+    const token = await jwt.sign(
+        payload,
+        JWT_SECRET,{
+            expiresIn: '1h'
+        })
+    return token
+}
+
+const verifyResetToken = (token) =>{
+    try{
+        return jwt.verify(token, JWT_SECRET)
+    }catch(ex){
+        console.error(ex)
+    }
+}
+
 module.exports = {
     generateToken,
     verifyAccessToken,
-    verifyRefreshToken
+    verifyRefreshToken,
+    generateResetToken,
+    verifyResetToken
 }
 
 

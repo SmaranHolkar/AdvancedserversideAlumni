@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<!--
+  View Alumni page for the Analytics Dashboard.
+  Allows filtering alumni by programme, graduation date, and industry sector.
+-->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>View Alumni</title>
+    <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body>
+
+    <div class="navbar">
+        <h3>AnalyticsHub</h3>
+        <div>
+            <a href="/ui/dashboard">Home</a>
+            <a href="/ui/alumni">View Alumni</a>
+            <a href="/analytics/logout">Logout</a>
+        </div>
+    </div>
+
+    <div class="page-container">
+
+        <h2>View Alumni</h2>
+        <p>Browse and filter alumni records by programme, graduation date, and industry sector.</p>
+
+        <hr>
+
+        <div class="filter-bar">
+            <div>
+                <label for="filterProgramme"><strong>Programme</strong></label>
+                <input type="text" id="filterProgramme" placeholder="e.g. Software Engineering" style="width: 220px;">
+            </div>
+            <div>
+                <label for="filterGradYear"><strong>Graduation Year</strong></label>
+                <input type="number" id="filterGradYear" placeholder="e.g. 2024" min="2000" max="2030" style="width: 140px;">
+            </div>
+            <div>
+                <label for="filterSector"><strong>Industry Sector</strong></label>
+                <select id="filterSector" style="width: 180px;">
+                    <option value="">All Sectors</option>
+                    <option value="technology">Technology</option>
+                    <option value="data">Data &amp; Analytics</option>
+                    <option value="finance">Finance</option>
+                    <option value="consulting">Consulting</option>
+                    <option value="marketing">Marketing/Media</option>
+                    <option value="healthcare">Healthcare</option>
+                </select>
+            </div>
+            <div>
+                <button id="btnApplyFilter">Apply Filter</button>
+                <button id="btnClearFilter">Clear</button>
+            </div>
+        </div>
+
+        <p id="loading" class="loading-msg">Loading alumni data...</p>
+
+        <p id="resultCount" style="display: none;"></p>
+
+        <div id="alumniTableContainer" class="alumni-table-wrapper" style="display: none;">
+            <table class="alumni-table">
+                <thead>
+                    <tr>
+                        <th>Alumni ID</th>
+                        <th>Programme</th>
+                        <th>Graduation Year</th>
+                        <th>Current Role</th>
+                        <th>Employer</th>
+                        <th>Certifications</th>
+                    </tr>
+                </thead>
+                <tbody id="alumniBody"></tbody>
+            </table>
+        </div>
+
+    </div>
+
+    <script>
+        let rawData = null;
+
+        async function loadData() {
+            try {
+                const response = await fetch('/analytics/data');
+                const result = await response.json();
+                document.getElementById('loading').style.display = 'none';
+                if (result.success) {
+                    rawData = result.data;
+                    renderTable(rawData);
+                } else {
+                    document.getElementById('loading').innerText = 'Failed to load alumni data.';
+                }
+            } catch (e) {
+                document.getElementById('loading').innerText = 'Error loading alumni data.';
+                console.error(e);
+            }
+        }
+
+        function classifySector(role, company) {
+            const r = (role || '').toLowerCase();
+            const c = (company || '').toLowerCase();
+            if (r.includes('software') || r.includes('developer') || r.includes('engineer') || c.includes('tech')) return 'technology';
+            if (r.includes('data') || r.includes('analyst')) return 'data';
+            if (r.includes('finance') || r.includes('bank') || r.includes('account')) return 'finance';
+            if (r.includes('consult')) return 'consulting';
+            if (r.includes('market') || r.includes('media')) return 'marketing';
+            if (r.includes('health') || r.includes('medical') || r.includes('nhs')) return 'healthcare';
+            return 'other';
+        }
+
+        function renderTable(data) {
+            const programme = document.getElementById('filterProgramme').value.trim().toLowerCase();
+            const gradYear = document.getElementById('filterGradYear').value.trim();
+            const sector = document.getElementById('filterSector').value.trim().toLowerCase();
+
+            const alumniMap = {};
+            data.degrees.forEach(deg => {
+                const matchesProg = programme ? deg.degreeName.toLowerCase().includes(programme) : true;
+                const matchesYear = gradYear ? String(deg.completionDate).includes(gradYear) : true;
+                if (!matchesProg || !matchesYear) return;
+                if (!alumniMap[deg.alumniID]) alumniMap[deg.alumniID] = { degree: null, employment: [], certs: [] };
+                alumniMap[deg.alumniID].degree = deg;
+            });
+
+            data.employment.forEach(job => {
+                if (!alumniMap[job.alumniID]) return;
+                alumniMap[job.alumniID].employment.push(job);
+            });
+
+            data.certifications.forEach(cert => {
+                if (!alumniMap[cert.alumniID]) return;
+                alumniMap[cert.alumniID].certs.push(cert.certName);
+            });
+
+            const rows = Object.values(alumniMap).filter(alumni => {
+                if (!sector) return true;
+                return alumni.employment.some(job => classifySector(job.role, job.companyName) === sector);
+            });
+
+            const tbody = document.getElementById('alumniBody');
+            tbody.innerHTML = '';
+
+            if (rows.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="6" style="padding: 20px; text-align: center;">No alumni found matching the filters.</td></tr>';
+            } else {
+                rows.forEach(alumni => {
+                    const deg = alumni.degree;
+                    const latestJob = alumni.employment[alumni.employment.length - 1];
+                    const certList = alumni.certs.slice(0, 3).join(', ') || '—';
+                    const tr = document.createElement('tr');
+                    // Use textContent for each cell to prevent XSS from API data
+                    const cells = [
+                        deg.alumniID,
+                        deg.degreeName,
+                        deg.completionDate || '—',
+                        latestJob ? latestJob.role : '—',
+                        latestJob ? latestJob.companyName : '—',
+                        certList
+                    ];
+                    cells.forEach(value => {
+                        const td = document.createElement('td');
+                        td.textContent = value;
+                        tr.appendChild(td);
+                    });
+                    tbody.appendChild(tr);
+                });
+            }
+
+            document.getElementById('resultCount').style.display = 'block';
+            document.getElementById('resultCount').innerText = `Showing ${rows.length} alumni record(s).`;
+            document.getElementById('alumniTableContainer').style.display = 'block';
+        }
+
+        document.getElementById('btnApplyFilter').addEventListener('click', () => { if (rawData) renderTable(rawData); });
+        document.getElementById('btnClearFilter').addEventListener('click', () => {
+            document.getElementById('filterProgramme').value = '';
+            document.getElementById('filterGradYear').value = '';
+            document.getElementById('filterSector').value = '';
+            if (rawData) renderTable(rawData);
+        });
+
+        loadData();
+    </script>
+
+</body>
+</html>

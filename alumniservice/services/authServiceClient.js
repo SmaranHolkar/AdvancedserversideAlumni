@@ -45,7 +45,26 @@ const register = async(req) =>{
 
 }
 
+const verifyApiKey = async(apiKey) =>{
+    try {
+        const response = await authClient.post('/apikey/verify', { apiKey });
+        return response.data;
+    } catch (err) {
+        return createResponse(false, null, null, 'Error verifying API key');
+    }
+}
+
+const logApiKeyUsage = async(apiKey, endpoint) => {
+    try {
+        await authClient.post('/apikey/log', { apiKey, endpoint });
+    } catch (err) {
+        console.error("Failed to log API key usage:", err.message);
+    }
+}
+
 module.exports = {
     login,
-    register
+    register,
+    verifyApiKey,
+    logApiKeyUsage
 }

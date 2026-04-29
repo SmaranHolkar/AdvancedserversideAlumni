@@ -194,6 +194,42 @@ class alumnidao{
             });
         });
     }
+
+    /**
+     * Get all alumni data for the analytics dashboard export.
+     */
+    async getAllAlumniData() {
+        return new Promise((resolve, reject) => {
+            const data = {
+                degrees: [],
+                certifications: [],
+                courses: [],
+                employment: []
+            };
+            let queriesCompleted = 0;
+            const checkDone = () => {
+                queriesCompleted++;
+                if (queriesCompleted === 4) resolve(createResponse(true, data));
+            };
+
+            connection.all(`SELECT * FROM degrees`, [], (err, rows) => { 
+                if (!err && rows) data.degrees = rows; 
+                checkDone(); 
+            });
+            connection.all(`SELECT * FROM certifications`, [], (err, rows) => { 
+                if (!err && rows) data.certifications = rows; 
+                checkDone(); 
+            });
+            connection.all(`SELECT * FROM courses`, [], (err, rows) => { 
+                if (!err && rows) data.courses = rows; 
+                checkDone(); 
+            });
+            connection.all(`SELECT * FROM employment`, [], (err, rows) => { 
+                if (!err && rows) data.employment = rows; 
+                checkDone(); 
+            });
+        });
+    }
 }
 
 // Export the alumni DAO class for use in services/controllers

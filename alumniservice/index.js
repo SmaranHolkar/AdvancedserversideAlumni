@@ -49,4 +49,3 @@ app.listen(PORT, (err)=>{
         console.log(`Alumni Service Listening on PORT ${PORT}`)
     }
 })
-

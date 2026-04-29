@@ -1,15 +1,15 @@
 // Configures and establishes the database connection for the authentication service.
 const db = require('sqlite3')
-const connection = new db.Database('./auth.db', (err) =>{
-    if(err){
+const connection = new db.Database('./auth.db', (err) => {
+    if (err) {
         console.error(err)
     }
-    else{
+    else {
         console.log('DB connection Success')
     }
 })
 //User Table
-const createUserTable = () =>{
+const createUserTable = () => {
     connection.run(`
         create table IF NOT EXISTS users(
         id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -20,14 +20,14 @@ const createUserTable = () =>{
         userType TEXT NOT NULL, 
         createdAt DATETIME DEFAULT CURRENT_TIMESTAMP,
         updatedAt DATETIME DEFAULT CURRENT_TIMESTAMP )`
-        , (err) =>{
-            if(err){
+        , (err) => {
+            if (err) {
                 console.error(err)
             }
-            else{
+            else {
                 console.log("Table Users Successfully created")
             }
-        }) 
+        })
 }
 const createApiKeysTable = () => {
     connection.run(`
@@ -42,13 +42,13 @@ const createApiKeysTable = () => {
             FOREIGN KEY (userId) REFERENCES users(id) ON DELETE CASCADE
         )`
         , (err) => {
-            if(err){
+            if (err) {
                 console.error(err)
             }
-            else{
+            else {
                 console.log("Table API Keys Successfully created")
             }
-        }) 
+        })
 }
 const createApiUsageTable = () => {
     connection.run(`
@@ -59,11 +59,29 @@ const createApiUsageTable = () => {
             timestamp DATETIME DEFAULT CURRENT_TIMESTAMP
         )`
         , (err) => {
-            if(err) console.error(err)
+            if (err) console.error(err)
             else console.log("Table API Usage Successfully created")
-        }) 
+        })
 }
-createApiUsageTable();
-createApiKeysTable();
-createUserTable();
+const createPasswordResetsTable = () => {
+    connection.run(`
+        CREATE TABLE IF NOT EXISTS password_resets(
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            email TEXT NOT NULL,
+            token TEXT NOT NULL,
+            expiresAt DATETIME NOT NULL
+        )`
+        , (err) => {
+            if (err) console.error(err)
+            else console.log("Table Password Resets Successfully created")
+        })
+}
+
+
+connection.serialize(() => {
+    createUserTable();
+    createApiKeysTable();
+    createApiUsageTable();
+    createPasswordResetsTable();
+});
 module.exports = connection

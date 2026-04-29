@@ -168,6 +168,13 @@ class alumniservice{
         const entryID = req.params.id;
         return await this.dao.deleteProfileEntry(alumniID, type, entryID);
     }
+
+    /**
+     * Export all analytical data securely.
+     */
+    async exportAnalyticsData() {
+        return await this.dao.getAllAlumniData();
+    }
 }
 
 // Export the alumni service class for use in routes/controllers
